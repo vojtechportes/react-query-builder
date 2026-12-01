@@ -65,7 +65,7 @@
     "react-cookie-consent": "^10.0.1",
     "react-dom": "^19.2.8",
     "react-hook-form": "7.81.0",
-    "react-router": "^8.3.0",
+    "react-router": "^8.4.0",
     "rqb-v1": "npm:@vojtechportes/react-query-builder@1.33.1",
     "rqb-v2": "file:..",
     "styled-components": "^6.4.2"
