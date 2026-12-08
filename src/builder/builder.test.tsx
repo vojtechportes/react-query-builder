@@ -1924,6 +1924,31 @@ describe('#components/Builder', () => {
     ]);
   });
 
+  it('Disables undo and redo while the builder is read-only', () => {
+    const props = {
+      fields,
+      data: [],
+      singleRootGroup: false,
+      history: true,
+      onChange: jest.fn(),
+    };
+    const { container, rerender } = render(<Builder {...props} />);
+
+    fireEvent.click(getByDataTest(container, 'AddRootRule'));
+    fireEvent.click(getByDataTest(container, 'AddRootRule'));
+    fireEvent.click(getByDataTest(container, 'Undo'));
+    expect(getByDataTest(container, 'Undo')).toBeEnabled();
+    expect(getByDataTest(container, 'Redo')).toBeEnabled();
+
+    rerender(<Builder {...props} readOnly />);
+    expect(getByDataTest(container, 'Undo')).toBeDisabled();
+    expect(getByDataTest(container, 'Redo')).toBeDisabled();
+
+    rerender(<Builder {...props} />);
+    expect(getByDataTest(container, 'Undo')).toBeEnabled();
+    expect(getByDataTest(container, 'Redo')).toBeEnabled();
+  });
+
   it('Clears redo history after a new edit', () => {
     const { container } = render(
       <Builder
